@@ -18,6 +18,7 @@ from typing import Sequence, Optional
 
 import numpy as np
 from sklearn.svm import SVC, SVR
+from sklearn.utils.validation import column_or_1d
 
 # Prevent circular dependencies caused from type checking
 from ...kernels import TrainableKernel
@@ -316,6 +317,8 @@ class SVRLoss(KernelLoss):
         data: np.ndarray,
         labels: np.ndarray,
     ) -> float:
+        labels = column_or_1d(labels)
+
         # Bind training parameters
         quantum_kernel.assign_training_parameters(parameter_values)
 
@@ -370,6 +373,8 @@ class MSRLoss(KernelLoss):
         data: np.ndarray,
         labels: np.ndarray,
     ) -> float:
+        labels = column_or_1d(labels)
+
         # Bind training parameters
         quantum_kernel.assign_training_parameters(parameter_values)
 
@@ -410,6 +415,8 @@ class MARLoss(KernelLoss):
         data: np.ndarray,
         labels: np.ndarray,
     ) -> float:
+        labels = column_or_1d(labels)
+
         # Bind training parameters
         quantum_kernel.assign_training_parameters(parameter_values)
 
@@ -451,6 +458,8 @@ class HuberLoss(KernelLoss):
         data: np.ndarray,
         labels: np.ndarray,
     ) -> float:
+        labels = column_or_1d(labels)
+
         # Bind training parameters
         quantum_kernel.assign_training_parameters(parameter_values)
 
